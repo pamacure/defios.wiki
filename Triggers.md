@@ -24,7 +24,7 @@ headers = { Authorization = "$NTFY_TOKEN" }
 [jobs.review]
 agent = "auditor"
 prompt = "Review this Sign Request. Call sign_accept, sign_refuse, or neither."
-# target = "group"                     # or a Workspace name; defaults to the event's Conversation
+# target = "group"                     # or a Workspace name, never a Key alias; defaults to the event's Conversation
 ```
 
 A new Group's `config.toml` comes with two Jobs, `sign_accept` and `sign_refuse`, and no Hooks.

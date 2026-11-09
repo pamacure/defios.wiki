@@ -21,6 +21,7 @@ The terms below are used everywhere in the CLI and this wiki. The canonical defi
 
 - **Session**: one run of a threshold protocol. A keygen Session mints a Key, and a signing Session signs a Sign Request. See [[Session and Key]].
 - **Key**: one threshold public key (ECDSA or Ed25519) plus each Node's share of it, written `curve:hex`.
+- **Key alias**: this Node's name for a Key, such as `cold`. A keygen Session can propose one for every Node, and after that each Node's alias is its own. See [[Session and Key]].
 - **Network**: a chain this Node is willing to sign for, with its RPC endpoints. It is local to the Node. See [[Network]].
 - **Sign Request**: a proposal that a Key sign one or more transactions, with a reason. Nodes **accept** or **refuse** it. The first *t* to accept are the **Signers**. See [[Sign]].
 - **Digest**: the exact bytes a Key signs for one transaction.
@@ -43,9 +44,9 @@ The terms below are used everywhere in the CLI and this wiki. The canonical defi
 
 | Shared with the Group (on the COSL) | This Node only |
 |---|---|
-| Group formation, Sessions, Keys (public part) | The Vault: private keys, Key shares, Secrets |
+| Group formation, Sessions (with any proposed Key alias), Keys (public part) | The Vault: private keys, Key shares, Secrets |
 | Talk (`app.freeform`) | Providers, Agent Profiles, Plugins |
 | Sign Requests, accepts, refusals, receipts | Networks and their RPC endpoints |
-| | Recaps, Transcripts, the Outbox, pruning, Triggers |
+| | Key aliases, Recaps, Transcripts, the Outbox, pruning, Triggers |
 
 Two Nodes may configure the same Group differently. For example, they can use different aliases, Networks and agents.

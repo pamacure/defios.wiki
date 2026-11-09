@@ -46,7 +46,9 @@ A Key's Conversation can have its own `config.toml` in a Conversation Workspace.
 - `[networks.<alias>]` replaces the Group's table whole.
 - `[agent] profiles`, if set (even to `[]`), replaces the Group's list.
 
-Commands that read config take `--key <key>` to see the merged result for that Conversation, for example `defios provider list --key ecdsa:ab12`.
+A Conversation Workspace's `config.toml` can also hold a top-level `alias = "cold"`, the [Key alias](Session-and-Key#naming-a-key) this Node uses for that Key. Only that file can hold it: the Group's `config.toml` refuses it and nothing merges it. `defios key alias` writes it for you.
+
+Commands that read config take `--key <key>` to see the merged result for that Conversation, for example `defios provider list --key cold`.
 
 A typical Group `config.toml`:
 
