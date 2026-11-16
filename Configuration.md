@@ -17,7 +17,7 @@ A Node keeps two trees: **config**, which you edit, and **data**, which DeFiOS m
 ├── plugins.lock                      installed Plugins, pinned
 ├── agents/<handle>/                  one Agent Profile each
 │   ├── config.toml
-│   └── SYSTEM.md
+│   └── BRIEF.md
 └── group/<alias>/                    the Group Workspace
     ├── config.toml
     └── <curve>-<key prefix>/         a Conversation Workspace (one Key)

@@ -31,7 +31,7 @@ The terms below are used everywhere in the CLI and this wiki. The canonical defi
 
 - **Conversation**: the talk scoped to one Key. Every Key has exactly one. Talk with no Key is **Group-level talk**. See [[Conversation]].
 - **Provider**: an LLM API (a base URL and an API path) that this Node's agents call. See [[Provider]].
-- **Agent Profile**: one agent defined on this Node, consisting of a system prompt, a Provider, a request body, and grants. It is named by its **Handle** (`@auditor`). See [[Agent]].
+- **Agent Profile**: one agent defined on this Node, consisting of its **Agent Brief** (`BRIEF.md`, what the agent is for), a Provider, a request body, and grants. It is named by its **Handle** (`@auditor`). See [[Agent]].
 - **Mention**: `@handle` in talk, which summons that agent. `\@` writes a literal `@`.
 - **Chain**: the agents that one message summons, in order and depth-first. It is named by that message's msg id.
 - **Transcript**: everything a chain's agents generated (thinking, tool calls, results). It stays on this Node.

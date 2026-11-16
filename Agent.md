@@ -1,6 +1,6 @@
 # Agent
 
-An **Agent Profile** is one agent defined on this Node: a directory `agents/<handle>/` holding `SYSTEM.md` (its system prompt) and `config.toml` (its Provider alias, request body, `max_turns` and grants). It belongs to the whole Node, not to one Group, and is named by its **Handle** (`@auditor`). No `agent` command needs serve.
+An **Agent Profile** is one agent defined on this Node: a directory `agents/<handle>/` holding `BRIEF.md` (its **Agent Brief**: what the agent is for and how it works) and `config.toml` (its Provider alias, request body, `max_turns` and grants). It belongs to the whole Node, not to one Group, and is named by its **Handle** (`@auditor`). No `agent` command needs serve.
 
 An agent answers only where it is **included**, and it runs on that Group's [[Provider]] of its alias.
 
@@ -11,8 +11,10 @@ defios agent add auditor --provider anthropic --model claude-opus-5-5 \
   --body '{"stream": true, "max_tokens": 8192}'
 
 echo "You review proposed transactions and point out anything risky." \
-  > ~/.config/defios/agents/auditor/SYSTEM.md
+  > ~/.config/defios/agents/auditor/BRIEF.md
 ```
+
+`agent add` writes a placeholder `BRIEF.md` unless one is there. Each summon reads it afresh, so an edit applies to the next run. A profile without `BRIEF.md` fails when summoned, saying it has no Agent Brief. Upgrading a Node whose profiles still have `SYSTEM.md`? See [MIGRATION.md](https://github.com/pamacure/defios/blob/master/MIGRATION.md).
 
 | Flag | Meaning |
 |---|---|
@@ -72,21 +74,21 @@ An agent can call only what its profile grants. `grant` and `revoke` take a Tool
 defios agent grant auditor sign_list
 defios agent grant auditor defios/review-sign-request          # a Skill
 defios agent grant auditor audits/etherscan --secret ETHERSCAN_KEY   # an MCP Server
-defios agent revoke auditor say
+defios agent revoke auditor talk_write
 ```
 
 ### Built-in Tools
 
 | Tool | Does | Where |
 |---|---|---|
-| `say` | Post to the talk. Granted by default when `tools` is unset. | everywhere |
+| `talk_write` | Post to the talk. Granted by default when `tools` is unset. | everywhere |
 | `sign_list`, `sign_inspect` | Read this Key's Sign Requests (read-only) | Key Conversations |
 | `chain_fill` | Complete transactions from this Node's Networks (read-only), like `sign fill` | Key Conversations |
 | `sign_propose` | Propose a Sign Request for this Key (`reason`, `transactions`, `deadline_seconds`) | Key Conversations |
 | `sign_accept`, `sign_refuse` | Accept or refuse as **this Node** | Key Conversations |
 
-- An unset `tools` means `["say"]`. The first `grant` writes `say` plus the new Tool.
-- An agent without `say` never posts, and `tools = []` can only end its turn.
+- An unset `tools` means `["talk_write"]`. The first `grant` writes `talk_write` plus the new Tool.
+- An agent without `talk_write` never posts, and `tools = []` can only end its turn.
 - The sign Tools are offered only in a Key's Conversation, and they refuse another Key's requests. A Tool failure, such as `already-refused`, comes back to the agent and it carries on.
 - Every Tool call and its result is in the chain's Transcript. Each sign Tool that acted shows as an `acted` line.
 
@@ -97,7 +99,7 @@ These come from [[Plugin]]s. A granted Skill is listed to the agent by name and 
 ## Best practices
 
 - **Treat `sign_accept` and `sign_propose` like handing over your signing device.** An agent's accept counts toward the threshold and is this Node's final stance. Grant it only to an agent you would let sign.
-- Start agents with read-only Tools (`sign_list`, `sign_inspect`, `chain_fill`) and `say`, and widen grants only after reviewing their Transcripts.
+- Start agents with read-only Tools (`sign_list`, `sign_inspect`, `chain_fill`) and `talk_write`, and widen grants only after reviewing their Transcripts.
 - Put shared settings (model, `stream`, `max_tokens`) in the Provider's body, and only differences in each profile.
 - Keep `[agent] max_depth` at 1 unless you want agents mentioning agents.
 - `stream = true` shows replies as they are written. The Transcript is the same either way.
